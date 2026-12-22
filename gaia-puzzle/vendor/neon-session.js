@@ -702,7 +702,7 @@ function press(r,c){
  if(selected&&Math.abs(selected.r-r)+Math.abs(selected.c-c)===1)beginSwap(selected.r,selected.c,r,c);
  else selected={r,c}
 }
-return {view,snapshot,command,press,move(r,c){if(paused||!grid[r]?.[c])return;if(drag)moveDrag({r,c});else if(canAct()&&selected)beginSwap(selected.r,selected.c,r,c)},
+return {view,snapshot,command,press,select(r,c){if(canAct()&&grid[r]?.[c])selected={r,c}},swap(r1,c1,r2,c2){if(canAct())beginSwap(r1,c1,r2,c2)},move(r,c){if(paused||!grid[r]?.[c])return;if(drag)moveDrag({r,c});else if(canAct()&&selected)beginSwap(selected.r,selected.c,r,c)},
  release(){if(!paused)releaseDrag()},step(dt){if(!paused&&!closing){tick(dt);updateSimulation(dt)}},
  pause(){paused=true},resume(){paused=false},cancel(){phase=FSM.END;closing=true},hint:findFirstMove}
 }
